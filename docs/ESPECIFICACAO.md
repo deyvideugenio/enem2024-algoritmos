@@ -279,11 +279,61 @@ Rodar `python -m pytest -q` e, com tudo passando, commitar
 
 ---
 
-## Fases seguintes (só depois da Fase 6 aprovada)
+## Fase 7 — Protocolo de medição
 
-- **Fase 7:** protocolo de medição (`src/medicao.py`): `perf_counter_ns`,
-  `gc.disable()` durante a medição, 3 aquecimentos, R = 30 repetições, mediana
-  e IQR, e validação E1 == E2 antes de aceitar cada medição.
+**Objetivo:** medir tempos de forma repetível e justa entre E1 e E2.
+
+Arquivo `src/medicao.py`:
+
+1. `medir(preparar, executar, repeticoes=30, aquecimentos=3, lote=1) -> list[int]`.
+   Em cada repetição, `estado = preparar()` roda **fora** do cronômetro (ex.:
+   copiar a amostra, porque o Quicksort ordena no lugar). Depois: `gc.collect()`,
+   `gc.disable()`, `t0 = time.perf_counter_ns()`, `executar(estado)` repetido
+   `lote` vezes, `t1`, e `gc.enable()` dentro de `try/finally`. Devolve os tempos
+   em ns já divididos por `lote`; os aquecimentos são descartados. `lote > 1` só
+   serve para operações idempotentes (consultas), nunca para o Quicksort.
+2. `calibrar_lote(executar, estado, alvo_ns=1_000_000) -> int`: dobra o lote
+   até uma execução do lote inteiro levar pelo menos 1 ms (o relógio do Windows
+   não mede bem uma única consulta). O lote escolhido é gravado com os
+   resultados.
+3. `custo_laco_vazio(lote) -> int`: mede o mesmo laço chamando uma função que
+   não faz nada, para reportar a sobrecarga do lote. **Não** é subtraído dos
+   tempos; só registrado.
+4. `resumo(tempos) -> dict`: mediana, q1, q3, IQR, mínimo, máximo e R.
+5. `medir_par(prep_e1, exec_e1, prep_e2, exec_e2, ...)`: intercala E1 e E2 a
+   cada repetição, alternando quem vai primeiro (E1, E2, E2, E1, ...), para o
+   aquecimento do notebook não favorecer uma estratégia. Devolve os tempos de
+   cada uma e a ordem (1 = rodou primeiro na repetição, 2 = rodou depois).
+6. Validação antes de aceitar as medições de cada n: o vetor da E1 está
+   ordenado (e é permutação da entrada) e E1 e E2 têm o mesmo `r` e o mesmo
+   conjunto de ids nas chaves consultadas. Se falhar, levanta `ErroValidacao` e
+   nada é gravado.
+7. Saída: tempos **brutos** em CSV longo (`;`) em `resultados/tabelas/`, colunas
+   `experimento;estrategia;n;k;modo;chave;repeticao;ordem;lote;ns`. Os resumos
+   são calculados a partir desses arquivos. O CSV só é escrito depois de todas
+   as validações passarem.
+
+Convenção das colunas (a detalhar na Fase 8): `k` = número de consultas
+(Experimento 3), `modo` = `construcao`, `localizar` ou `materializar`, `chave` =
+chave consultada (Experimento 2); ficam vazios quando não se aplicam.
+
+Testes (`tests/test_medicao.py`), com funções e relógio falsos, sem medir tempo
+de verdade: `preparar` roda a cada repetição e não entra no tempo; o número de
+tempos é R; o gc volta ligado mesmo se `executar` levantar exceção; o resumo dá
+os valores certos para uma lista conhecida; `medir_par` alterna a ordem; a
+validação falha com uma E2 propositalmente errada.
+
+**Ensaio de tempo:** rodar só o Experimento 1 (construção: Quicksort da E1 e
+construção da tabela da E2) com n = 10³ e n = n_máx, R = 5, e medir quanto
+levou; estimar a duração dos três experimentos com R = 30. Não rodar os
+experimentos completos nesta fase.
+
+Ao final: testes, commit `Adiciona protocolo de medição` e push.
+
+---
+
+## Fases seguintes (só depois da Fase 7 aprovada)
+
 - **Fase 8:** scripts dos Experimentos 1, 2 e 3 em `experimentos/`.
 - **Fase 9:** figuras e tabelas para o artigo.
 
