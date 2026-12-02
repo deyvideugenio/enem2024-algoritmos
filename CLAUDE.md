@@ -84,6 +84,19 @@ enem2024-algoritmos/
 | Testes | `python -m pytest -q` | idem |
 | Verificar dados | `python -m src.verificar_dados --pasta "<pasta DADOS>"` | idem |
 
+## Git
+
+- Um commit ao fim de cada fase aprovada, e commits menores dentro da fase
+  quando fizer sentido.
+- Mensagens em português, no imperativo e curtas (ex.: `Adiciona Estratégia 2`).
+- Rodar `python -m pytest -q` antes de cada commit. Nunca commitar com teste
+  falhando.
+- Nunca commitar os microdados do INEP nem o `.venv`. Arquivos de
+  `dados/processados/` só entram se forem gerados pelo `src.preprocessar`, junto
+  com o `manifesto.json` atualizado.
+- Nunca usar `git push --force`, `git reset --hard` nem reescrever o histórico
+  sem perguntar.
+
 ## Quando parar e perguntar
 
 - Antes de instalar qualquer pacote.

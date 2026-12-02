@@ -24,6 +24,10 @@ enem2024-algoritmos/
 
 Regra da pasta `microdados_enem_2024/`: **os arquivos do INEP nunca são editados**. Todo
 filtro ou transformação sai em `dados/processados/`, gerado por um script de `src/`.
+Essa pasta (`base_mg.csv`, `amostra_n*.csv` e `manifesto.json`, ~3,3 MB, sem dados
+pessoais) **é versionada no git**, para rodar os experimentos sem os microdados do
+INEP. Só entra no repositório o que o `python -m src.preprocessar` gerou, junto com o
+`manifesto.json` atualizado.
 Assim qualquer pessoa refaz o trabalho a partir do zip original.
 
 ## Preparar o ambiente (uma vez)
