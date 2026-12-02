@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import subprocess
 import sys
 from datetime import datetime
 from importlib import metadata
@@ -71,6 +72,25 @@ def memoria_ram_bytes() -> int | None:
         return None
 
 
+def estado_git() -> dict:
+    """Hash curto do commit atual e se há alterações não commitadas.
+
+    Valores None se o git não estiver disponível ou a pasta não for repositório.
+    """
+    def git(*args: str) -> str | None:
+        try:
+            r = subprocess.run(["git", *args], cwd=RAIZ, capture_output=True,
+                               text=True, check=True)
+            return r.stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            return None
+
+    commit = git("rev-parse", "--short", "HEAD")
+    status = git("status", "--porcelain")
+    return {"commit": commit,
+            "alteracoes_nao_commitadas": None if status is None else status != ""}
+
+
 def coletar() -> dict:
     ram = memoria_ram_bytes()
     return {
@@ -86,15 +106,21 @@ def coletar() -> dict:
         "python": platform.python_version(),
         "implementacao": platform.python_implementation(),
         "pacotes": {p: metadata.version(p) for p in PACOTES},
+        "git": estado_git(),
         "coletado_em": datetime.now().astimezone().isoformat(timespec="seconds"),
     }
 
 
-def main() -> None:
+def gravar(caminho: Path = SAIDA) -> dict:
+    """Coleta o ambiente agora (com data e hora) e grava o JSON."""
     dados = coletar()
-    SAIDA.parent.mkdir(parents=True, exist_ok=True)
-    SAIDA.write_text(json.dumps(dados, ensure_ascii=False, indent=2), "utf-8")
-    print(json.dumps(dados, ensure_ascii=False, indent=2))
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=2), "utf-8")
+    return dados
+
+
+def main() -> None:
+    print(json.dumps(gravar(), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

@@ -25,15 +25,15 @@ from src import estrategia2 as e2
 Relogio = Callable[[], int]
 
 COLUNAS_CSV = ["experimento", "estrategia", "n", "k", "modo", "chave",
-               "repeticao", "ordem", "lote", "ns"]
+               "repeticao", "ordem", "lote", "ns", "laco_vazio_ns", "r"]
 
 
 class ErroValidacao(RuntimeError):
     """E1 e E2 discordam, ou o vetor da E1 não ficou ordenado."""
 
 
-def _amostra(preparar: Callable[[], Any], executar: Callable[[Any], Any],
-             lote: int, relogio: Relogio) -> int:
+def medir_uma(preparar: Callable[[], Any], executar: Callable[[Any], Any],
+              lote: int = 1, relogio: Relogio = time.perf_counter_ns) -> int:
     """Uma medição: tempo de `lote` execuções, dividido por `lote` (ns)."""
     estado = preparar()
     gc.collect()
@@ -57,7 +57,7 @@ def medir(preparar: Callable[[], Any], executar: Callable[[Any], Any],
     """Tempos em ns (já divididos por `lote`), sem os aquecimentos."""
     tempos = []
     for i in range(aquecimentos + repeticoes):
-        t = _amostra(preparar, executar, lote, relogio)
+        t = medir_uma(preparar, executar, lote, relogio)
         if i >= aquecimentos:
             tempos.append(t)
     return tempos
@@ -134,11 +134,11 @@ def medir_par(prep_e1: Callable[[], Any], exec_e1: Callable[[Any], Any],
     for i in range(aquecimentos + repeticoes):
         e1_primeiro = i % 2 == 0
         if e1_primeiro:
-            a = _amostra(prep_e1, exec_e1, lote_e1, relogio)
-            b = _amostra(prep_e2, exec_e2, lote_e2, relogio)
+            a = medir_uma(prep_e1, exec_e1, lote_e1, relogio)
+            b = medir_uma(prep_e2, exec_e2, lote_e2, relogio)
         else:
-            b = _amostra(prep_e2, exec_e2, lote_e2, relogio)
-            a = _amostra(prep_e1, exec_e1, lote_e1, relogio)
+            b = medir_uma(prep_e2, exec_e2, lote_e2, relogio)
+            a = medir_uma(prep_e1, exec_e1, lote_e1, relogio)
         if i >= aquecimentos:
             t1s.append(a)
             t2s.append(b)

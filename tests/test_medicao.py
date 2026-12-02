@@ -154,7 +154,9 @@ def test_gravar_tempos_csv_longo(tmp_path):
     caminho = tmp_path / "t.csv"
     gravar_tempos(caminho, [{"experimento": "exp1", "estrategia": "E1", "n": 1000,
                              "k": "", "modo": "construcao", "chave": "",
-                             "repeticao": 1, "ordem": 1, "lote": 1, "ns": 123}])
+                             "repeticao": 1, "ordem": 1, "lote": 1, "ns": 123,
+                             "laco_vazio_ns": 40}])
     linhas = caminho.read_text(encoding="utf-8").splitlines()
     assert linhas[0] == ";".join(COLUNAS_CSV)
-    assert linhas[1] == "exp1;E1;1000;;construcao;;1;1;1;123"
+    assert linhas[0].endswith(";ns;laco_vazio_ns;r")
+    assert linhas[1] == "exp1;E1;1000;;construcao;;1;1;1;123;40;"

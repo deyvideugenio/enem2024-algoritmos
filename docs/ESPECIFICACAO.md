@@ -6,6 +6,21 @@ seguinte. As regras do `CLAUDE.md` valem em todas as fases.
 
 Como pedir: *"Leia docs/ESPECIFICACAO.md e execute a Fase 0."*
 
+## Quadro de situação
+
+| Fase | Assunto | Situação |
+|---|---|---|
+| 0 | Reconhecimento | concluída |
+| 1 | Ambiente (`.venv`, `ambiente.json`) | concluída |
+| 2 | Configuração de caminhos | concluída |
+| 3 | Verificação dos dados reais | concluída (n_máx = 102.004; H = 4,417 bits) |
+| 4 | E1: Quicksort 3 vias + busca binária | concluída |
+| 5 | Pré-processamento (base e amostras) | concluída |
+| 6 | E2: endereçamento direto | concluída |
+| 7 | Protocolo de medição | concluída |
+| 8 | Experimentos 1, 2 e 3 + extra | scripts prontos e commitados; rodada completa a cargo do usuário (PowerShell separado) |
+| 9 | Figuras e tabelas do artigo | pendente |
+
 ---
 
 ## Fase 0 — Reconhecimento (somente leitura)
@@ -332,9 +347,83 @@ Ao final: testes, commit `Adiciona protocolo de medição` e push.
 
 ---
 
-## Fases seguintes (só depois da Fase 7 aprovada)
+## Fase 8 — Experimentos 1, 2 e 3 (Seção 4.6 do artigo)
 
-- **Fase 8:** scripts dos Experimentos 1, 2 e 3 em `experimentos/`.
+### Regras comuns
+- Usar as 7 amostras de `dados/processados/`, lidas com o módulo `csv` fora do
+  cronômetro.
+- R = 30, com 3 aquecimentos, sempre com `medir_par` (intercalado).
+- Rodar `validar_e1_e2` para cada n antes de medir.
+- Na mesma condição, E1 e E2 usam o mesmo lote, calibrado pela mais lenta (E1).
+  O `custo_laco_vazio` desse lote vai em cada linha do CSV, na coluna
+  `laco_vazio_ns` (acrescentada ao CSV longo da Fase 7, assim como `r`, que só o
+  Exp. 2 preenche).
+- Ao começar a rodada, gravar de novo `resultados/tabelas/ambiente.json`, com data e
+  hora.
+- CSV longo: `experimento;estrategia;n;k;modo;chave;repeticao;ordem;lote;ns;laco_vazio_ns;r`.
+
+### Experimento 1 — preparação (`experimentos/exp1_preparacao.py`)
+Para cada n: E1 = `quicksort3` sobre uma cópia da amostra (a cópia fica no
+`preparar`); E2 = `construir_tabela`. Lote = 1. Arquivo `exp1_preparacao.csv`.
+
+### Experimento 2 — consulta isolada (`experimentos/exp2_consulta.py`)
+As estruturas são preparadas uma vez por n, fora do cronômetro. Chaves
+{10, 20, 30, 40}, nos modos `localizar` e `materializar`. E1 = funções da E1 sobre
+o vetor ordenado; E2 = funções da E2 sobre a tabela. Lote calibrado (pela E1).
+Grava também o `r` de cada chave. Arquivo `exp2_consulta.csv`.
+
+### Experimento 3 — custo total (`experimentos/exp3_total.py`)
+Para cada n e cada k ∈ {1, 10, 10², 10³, 10⁴}: E1 = `quicksort3` mais k chamadas
+de `localizar`; E2 = `construir_tabela` mais k chamadas de `localizar`. Modo
+`localizar`. A sequência de k chaves é sorteada uniformemente em [0, 44] com
+`random.Random(2024)`, gerada fora do cronômetro, e é a mesma para E1 e E2. O
+`preparar` entrega a cópia da amostra e a lista de chaves. Lote = 1. Arquivo
+`exp3_total.csv`.
+
+### Resumos (`experimentos/resumir.py`)
+Lê os três CSVs brutos e gera `resumo_exp1.csv`, `resumo_exp2.csv` e
+`resumo_exp3.csv`, com mediana, q1, q3, IQR (de cada estratégia) e a razão T₁/T₂
+das medianas. No Exp. 2, também a mediana com o laço vazio descontado, em coluna
+separada e só como informação.
+
+### Experimento extra, só para apresentação (`experimentos/extra_intercalacao.py`)
+Saídas em `resultados/apresentacao/`; nada dessa pasta entra nos resumos do
+artigo. Condição: Experimento 1 com n = n_máx. Três arranjos, em blocos de
+**duração fixa** (não R fixo), porque a E1 é ~12 vezes mais lenta e o
+aquecimento precisa de tempo para aparecer:
+- A: E1 repetida por 60 s, depois E2 por 60 s;
+- B: E2 por 60 s, depois E1 por 60 s;
+- C: intercalado por 120 s, alternando quem vai primeiro em cada par.
+
+Pausa de 3 minutos antes de cada arranjo, com aviso na tela. CSV
+`intercalacao.csv` com `arranjo;estrategia;indice_execucao;instante_ns;ns`
+(`indice_execucao` conta as execuções do arranjo na ordem em que ocorreram;
+`instante_ns` é o início da execução, desde o começo do arranjo). Resumo por
+arranjo (`resumo_intercalacao.csv`): mediana, IQR e T₁/T₂. Figura
+`intercalacao.png`: 3 painéis, x = instante (s), y = tempo (ms), E1 em `#0072B2`,
+E2 em `#E69F00`, linha da mediana, razão T₁/T₂ no título, rótulos em português,
+300 dpi.
+
+### Orquestração (`experimentos/rodar_tudo.py`)
+Grava o ambiente, roda o extra primeiro e, após 3 minutos de pausa, os
+Experimentos 1, 2 e 3, e por fim `resumir`. Mostra o progresso e o tempo total.
+Antes de tudo confere o git: se `git status --porcelain` não estiver vazio, avisa
+e para. Assim o hash gravado em `ambiente.json` (campo `git`, com o commit e se há
+alterações não commitadas) identifica exatamente o código medido.
+
+### Procedimento da fase
+1. Implementar tudo e rodar os testes.
+2. Ensaio com R = 3 só no menor e no maior n, para conferir que os arquivos saem
+   certos; apagar as saídas do ensaio.
+3. Informar a estimativa de tempo e **esperar a confirmação** (notebook na
+   tomada, outros programas fechados).
+4. Rodada completa; commit `Adiciona experimentos e resultados da Fase 8` e push,
+   com os CSVs brutos e os resumos.
+
+---
+
+## Fases seguintes (só depois da Fase 8 aprovada)
+
 - **Fase 9:** figuras e tabelas para o artigo.
 
 Cada uma dessas fases terá a especificação detalhada aqui antes de começar.
