@@ -94,7 +94,19 @@ python -m src.ambiente
 Grava `resultados/tabelas/ambiente.json` com sistema operacional, processador,
 memória RAM, versão do Python e versões dos pacotes.
 
-## Fonte dos dados
+## Dados
+
+Os arquivos de `dados/processados/` (`base_mg.csv`, `amostra_n*.csv` e
+`manifesto.json`) foram **derivados dos Microdados do ENEM 2024 (INEP)**: são o
+recorte de escolas de Minas Gerais, presentes na prova de Ciências da Natureza, com
+o número de acertos `c` calculado pelo `src/preprocessar.py`. Eles não têm dados
+pessoais (só id sequencial, acertos, caderno e dependência administrativa).
+
+Os **microdados originais não estão neste repositório**: para refazer o
+pré-processamento, baixe-os do site do INEP (link abaixo) e extraia em
+`microdados_enem_2024/`.
+
+Fonte oficial:
 
 INSTITUTO NACIONAL DE ESTUDOS E PESQUISAS EDUCACIONAIS ANÍSIO TEIXEIRA. Microdados
 do Enem 2024. Brasília: Inep, 2025. Disponível em:

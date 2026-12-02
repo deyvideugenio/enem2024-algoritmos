@@ -94,6 +94,7 @@ enem2024-algoritmos/
 - Nunca commitar os microdados do INEP nem o `.venv`. Arquivos de
   `dados/processados/` só entram se forem gerados pelo `src.preprocessar`, junto
   com o `manifesto.json` atualizado.
+- Push após cada fase aprovada (`git push`), sempre depois do commit da fase.
 - Nunca usar `git push --force`, `git reset --hard` nem reescrever o histórico
   sem perguntar.
 
