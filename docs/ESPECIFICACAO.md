@@ -241,11 +241,46 @@ resultado da validação e saída dos testes.
 
 ---
 
-## Fases seguintes (só depois da Fase 5 aprovada)
+## Fase 6 — Estratégia 2: Tabela de Endereçamento Direto
 
-- **Fase 6:** Estratégia 2 (`src/estrategia2.py`): tabela de endereçamento
-  direto com lista de listas de 46 posições, mais testes que comparam E1 com
-  E2.
+**Objetivo:** implementar E2 com M = 46 posições (chaves 0..45).
+
+Arquivo `src/estrategia2.py`:
+
+1. `construir_tabela(registros) -> list[list[Registro]]`: cria
+   `[[] for _ in range(M)]` e faz `tabela[r[1]].append(r)` para cada registro.
+   Cada posição guarda as tuplas `(id, c)`, como a E1, para que `materializar`
+   faça o mesmo trabalho nas duas estratégias.
+2. `localizar(tabela, chave) -> tuple[list[Registro], int]`: devolve a lista da
+   posição (sem copiar) e `r = len`. Se a chave estiver fora de `0 <= chave < M`,
+   devolve `([], 0)`. Sem essa verificação, `tabela[-1]` devolveria a posição 45
+   sem erro.
+3. `materializar(tabela, chave) -> list[int]`: `[r[0] for r in lista]`, a mesma
+   expressão usada na E1.
+4. Sem versão contada: a E2 não é instrumentada (são n inserções e 1 acesso por
+   consulta).
+5. Proibido: `dict`, `Counter`, `defaultdict`, `sorted`, `.sort(`, numpy e
+   pandas. Um teste de fonte confere isso, como na E1.
+
+Arquivo `tests/test_estrategia2.py`:
+
+- os casos sintéticos da E1;
+- chaves −1, 46 e 99 devolvendo vazio;
+- chave 45 funcionando;
+- posições vazias;
+- E1 × E2: para cada `amostra_n*.csv` e cada chave de 0 a 45, os dois devolvem
+  o mesmo conjunto de ids e o mesmo `r`. A ordem dentro do grupo pode diferir,
+  porque o Quicksort não é estável. Se as amostras não existirem, `pytest.skip`.
+
+Rodar `python -m pytest -q` e, com tudo passando, commitar
+`Adiciona Estratégia 2 (endereçamento direto)`.
+
+**Relatório da Fase 6:** o código e a saída dos testes.
+
+---
+
+## Fases seguintes (só depois da Fase 6 aprovada)
+
 - **Fase 7:** protocolo de medição (`src/medicao.py`): `perf_counter_ns`,
   `gc.disable()` durante a medição, 3 aquecimentos, R = 30 repetições, mediana
   e IQR, e validação E1 == E2 antes de aceitar cada medição.
