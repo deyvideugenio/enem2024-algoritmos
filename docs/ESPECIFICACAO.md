@@ -18,7 +18,7 @@ Como pedir: *"Leia docs/ESPECIFICACAO.md e execute a Fase 0."*
 | 5 | Pré-processamento (base e amostras) | concluída |
 | 6 | E2: endereçamento direto | concluída |
 | 7 | Protocolo de medição | concluída |
-| 8 | Experimentos 1, 2 e 3 + extra | scripts prontos e commitados; rodada completa a cargo do usuário (PowerShell separado) |
+| 8 | Experimentos 1, 2 e 3 + extra | concluída (rodada completa de 20,4 min, sem erros; CSVs brutos e resumos em `resultados/`) |
 | 9 | Figuras e tabelas do artigo | pendente |
 
 ---

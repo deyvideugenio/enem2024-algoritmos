@@ -16,5 +16,9 @@
     "matplotlib": "3.11.2",
     "pytest": "9.2.0"
   },
-  "coletado_em": "2026-12-02T09:18:43-03:00"
+  "git": {
+    "commit": "563ac2a",
+    "alteracoes_nao_commitadas": false
+  },
+  "coletado_em": "2026-12-02T17:48:14-03:00"
 }
