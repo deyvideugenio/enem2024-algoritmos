@@ -1,0 +1,8 @@
+# Bibliotecas usadas FORA da medição de tempo
+# (leitura dos microdados, análise dos resultados e gráficos).
+# Os algoritmos medidos (Quicksort, Busca Binária, Tabela de
+# Endereçamento Direto) são escritos em Python puro, sem bibliotecas.
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+pytest>=8.0

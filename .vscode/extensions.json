@@ -1,0 +1,9 @@
+{
+    // O VS Code sugere instalar estas extensões ao abrir a pasta
+    "recommendations": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "mechatroner.rainbow-csv"
+    ]
+}

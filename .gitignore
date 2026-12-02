@@ -1,0 +1,24 @@
+# Pasta original do INEP (vários GB, somente leitura): qualquer pessoa baixa no site
+microdados_enem_2024/
+
+# Dados brutos copiados à mão (não usado neste projeto, mantido por segurança)
+dados/brutos/*
+!dados/brutos/.gitkeep
+
+# Documentos do INEP: ficam só na sua máquina
+docs/inep/*
+!docs/inep/.gitkeep
+
+# dados/processados/ É versionado (base, amostras e manifesto, ~3,3 MB),
+# para rodar os experimentos sem os microdados do INEP.
+
+# Ambiente virtual e arquivos temporários do Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

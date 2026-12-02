@@ -1,0 +1,319 @@
+{
+  "itens_prova": {
+    "itens_cn": 1350,
+    "cadernos_cn": [
+      "1333",
+      "1334",
+      "1335",
+      "1336",
+      "1337",
+      "1338",
+      "1339",
+      "1340",
+      "1342",
+      "1373",
+      "1374",
+      "1375",
+      "1376",
+      "1377",
+      "1378",
+      "1379",
+      "1380",
+      "1382",
+      "1419",
+      "1420",
+      "1421",
+      "1422",
+      "1423",
+      "1424",
+      "1425",
+      "1426",
+      "1427",
+      "1428",
+      "1429",
+      "1430"
+    ],
+    "anulados_ou_abandonados": {
+      "1422": [
+        {
+          "posicao": "100",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1420": [
+        {
+          "posicao": "102",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1425": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1426": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1430": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1427": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1428": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1429": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1421": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1423": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1424": [
+        {
+          "posicao": "124",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ],
+      "1419": [
+        {
+          "posicao": "129",
+          "co_item": "61076",
+          "gabarito": "X",
+          "abandonado": "1",
+          "motivo": "Pedagógico"
+        }
+      ]
+    }
+  },
+  "resultados": {
+    "linhas_total": 4332944,
+    "sg_uf_esc_vazia": 2767147,
+    "escola_em_MG": 129698,
+    "escola_em_MG_e_presente_cn": 102009,
+    "escola_em_MG_presente_cn_caderno_valido": 102004,
+    "excluidos_caderno_reaplicacao": 5,
+    "por_caderno_cn": {
+      "1419": {
+        "nome": "Azul",
+        "n": 25404
+      },
+      "1420": {
+        "nome": "Amarela",
+        "n": 25267
+      },
+      "1421": {
+        "nome": "Verde",
+        "n": 25582
+      },
+      "1422": {
+        "nome": "Cinza",
+        "n": 25551
+      },
+      "1423": {
+        "nome": "Verde - Ampliada",
+        "n": 96
+      },
+      "1424": {
+        "nome": "Verde - Superampliada",
+        "n": 20
+      },
+      "1426": {
+        "nome": "Laranja - Adaptada Ledor",
+        "n": 48
+      },
+      "1427": {
+        "nome": "Roxa - Videoprova - Libras",
+        "n": 36
+      }
+    },
+    "por_dependencia_adm": {
+      "1": 7371,
+      "2": 72112,
+      "3": 1090,
+      "4": 21431
+    },
+    "caracteres_nas_respostas": {
+      "*": 3887,
+      ".": 7353,
+      "A": 835527,
+      "B": 937468,
+      "C": 968081,
+      "D": 960322,
+      "E": 877542
+    },
+    "tamanhos_das_respostas": {
+      "45": 102004
+    },
+    "gabaritos_por_caderno": {
+      "1420": {
+        "nome": "Amarela",
+        "gabaritos_distintos": 1,
+        "exemplo": "CAEDAACCAEEXCBBAEDBBCAACDEDCBCEECAAEDDDEBBDDB",
+        "posicoes_com_X": [
+          12
+        ]
+      },
+      "1422": {
+        "nome": "Cinza",
+        "gabaritos_distintos": 1,
+        "exemplo": "BBCEDBBAEXCCAEDDBCAEDAACAAEDDDEBBECBCEEDCAACD",
+        "posicoes_com_X": [
+          10
+        ]
+      },
+      "1421": {
+        "nome": "Verde",
+        "gabaritos_distintos": 1,
+        "exemplo": "DDBDDEBBAAEDECBCEEDCAACDBBCEDBBAEXCCAEAACCAED",
+        "posicoes_com_X": [
+          34
+        ]
+      },
+      "1419": {
+        "nome": "Azul",
+        "gabaritos_distintos": 1,
+        "exemplo": "BCEAACDEDCAAEDDDEBBDDBECCAEDBBAAACCAEEXCBBCED",
+        "posicoes_com_X": [
+          39
+        ]
+      },
+      "1423": {
+        "nome": "Verde - Ampliada",
+        "gabaritos_distintos": 1,
+        "exemplo": "DDBDDEBBAAEDECBCEEDCAACDBBCEDBBAEXCCAEAACCAED",
+        "posicoes_com_X": [
+          34
+        ]
+      },
+      "1427": {
+        "nome": "Roxa - Videoprova - Libras",
+        "gabaritos_distintos": 1,
+        "exemplo": "DDBDDEBBEAEDECBCEEBCAACDBBCEDBBAEXCCAEAACCAED",
+        "posicoes_com_X": [
+          34
+        ]
+      },
+      "1426": {
+        "nome": "Laranja - Adaptada Ledor",
+        "gabaritos_distintos": 1,
+        "exemplo": "DDBDDEBBAAEDECBCEEDCAACDBBCEDBBAEXCCAEAACCAED",
+        "posicoes_com_X": [
+          34
+        ]
+      },
+      "1424": {
+        "nome": "Verde - Superampliada",
+        "gabaritos_distintos": 1,
+        "exemplo": "DDBDDEBBAAEDECBCEEDCAACDBBCEDBBAEXCCAEAACCAED",
+        "posicoes_com_X": [
+          34
+        ]
+      }
+    },
+    "distribuicao_acertos": {
+      "0": 11,
+      "1": 11,
+      "2": 59,
+      "3": 214,
+      "4": 606,
+      "5": 1424,
+      "6": 2741,
+      "7": 4338,
+      "8": 6193,
+      "9": 7643,
+      "10": 8698,
+      "11": 8921,
+      "12": 8861,
+      "13": 7898,
+      "14": 6952,
+      "15": 6108,
+      "16": 5039,
+      "17": 4329,
+      "18": 3700,
+      "19": 3013,
+      "20": 2592,
+      "21": 2133,
+      "22": 1810,
+      "23": 1548,
+      "24": 1323,
+      "25": 1115,
+      "26": 919,
+      "27": 757,
+      "28": 655,
+      "29": 549,
+      "30": 453,
+      "31": 344,
+      "32": 299,
+      "33": 209,
+      "34": 156,
+      "35": 129,
+      "36": 82,
+      "37": 67,
+      "38": 42,
+      "39": 31,
+      "40": 16,
+      "41": 8,
+      "42": 4,
+      "43": 4
+    }
+  }
+}

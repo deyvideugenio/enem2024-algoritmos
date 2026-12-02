@@ -1,0 +1,34 @@
+{
+    // Usa o ambiente virtual da pasta do projeto (.venv)
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+    "python.terminal.activateEnvironment": true,
+
+    // Testes com pytest, na pasta tests/
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": ["tests"],
+
+    // Permite "from src.estrategia1 import ..." nos scripts e testes
+    "terminal.integrated.env.windows": { "PYTHONPATH": "${workspaceFolder}" },
+    "terminal.integrated.env.linux": { "PYTHONPATH": "${workspaceFolder}" },
+    "terminal.integrated.env.osx": { "PYTHONPATH": "${workspaceFolder}" },
+
+    // O RESULTADOS_2024.csv tem vários GB: o VS Code não deve indexá-lo nem
+    // mostrá-lo na busca, senão fica lento ou trava.
+    "files.watcherExclude": {
+        "**/dados/**": true,
+        "**/microdados_enem_2024/**": true,
+        "**/.venv/**": true
+    },
+    "search.exclude": {
+        "**/dados/**": true,
+        "**/microdados_enem_2024/**": true,
+        "**/.venv/**": true
+    },
+
+    "files.encoding": "utf8",
+    "editor.rulers": [
+        88
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}

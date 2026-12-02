@@ -1,0 +1,66 @@
+{
+  "gerado_em": "2026-12-02T10:20:14-03:00",
+  "n_base": 102004,
+  "filtro": {
+    "uf": "MG",
+    "TP_PRESENCA_CN": "1",
+    "cadernos": [
+      "1419",
+      "1420",
+      "1421",
+      "1422",
+      "1423",
+      "1424",
+      "1426",
+      "1427"
+    ]
+  },
+  "bloco_leitura": 500000,
+  "semente_base": 2024,
+  "H_base_bits": 4.417461159911675,
+  "validacao_distribuicao_igual_verificacao_dados": true,
+  "amostras": [
+    {
+      "n": 1000,
+      "semente": 2024,
+      "H_bits": 4.3680878857412875,
+      "arquivo": "amostra_n1000.csv"
+    },
+    {
+      "n": 2000,
+      "semente": 2025,
+      "H_bits": 4.370906552214351,
+      "arquivo": "amostra_n2000.csv"
+    },
+    {
+      "n": 5000,
+      "semente": 2026,
+      "H_bits": 4.420781417113019,
+      "arquivo": "amostra_n5000.csv"
+    },
+    {
+      "n": 10000,
+      "semente": 2027,
+      "H_bits": 4.420251302123597,
+      "arquivo": "amostra_n10000.csv"
+    },
+    {
+      "n": 20000,
+      "semente": 2028,
+      "H_bits": 4.40741262488509,
+      "arquivo": "amostra_n20000.csv"
+    },
+    {
+      "n": 50000,
+      "semente": 2029,
+      "H_bits": 4.421739318258806,
+      "arquivo": "amostra_n50000.csv"
+    },
+    {
+      "n": 102004,
+      "semente": 2030,
+      "H_bits": 4.417461159911675,
+      "arquivo": "amostra_n102004.csv"
+    }
+  ]
+}

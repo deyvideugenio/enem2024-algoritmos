@@ -1,0 +1,20 @@
+{
+  "sistema_operacional": "Windows",
+  "versao_so": "10.0.26300",
+  "release_so": "11",
+  "arquitetura": "AMD64",
+  "processador": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "modelo_processador": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "nucleos_logicos": 12,
+  "ram_total_bytes": 34111545344,
+  "ram_total_gib": 31.77,
+  "python": "3.14.0",
+  "implementacao": "CPython",
+  "pacotes": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "coletado_em": "2026-12-02T09:18:43-03:00"
+}
